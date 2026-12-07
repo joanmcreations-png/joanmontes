@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel — Joan Montes</title>
+<meta name="description" content="Joan Montes is a Lighting & Compositing Artist based in Vancouver, working in animation and VFX. Reel, lighting shots, film and photography.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/favicon-192.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="" data-page="reel">
+
+<main>
+  <section class="section page wrap" id="reel">
+    <header class="section__head reveal">
+      <h1>Reel</h1>
+    </header>
+
+    <form class="lock reveal" id="lock" autocomplete="off">
+      <svg class="lock__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
+      <h2>Password protected</h2>
+      <p>My demo reel is shared with studios and recruiters on request. Please enter the password included in my CV or application.</p>
+      <div class="lock__row">
+        <label class="sr-only" for="lock-pass">Password</label>
+        <input id="lock-pass" type="password" placeholder="Password" required autocomplete="off" spellcheck="false">
+        <button class="btn btn--light" type="submit">Unlock</button>
+      </div>
+      <p class="lock__msg" id="lock-msg" role="alert"></p>
+      <p class="lock__help">No password? <a href="contact.html">Get in touch</a> and I'll send it.</p>
+    </form>
+
+    <div id="reel-content" hidden>
+      <div class="player">
+        <iframe id="player" title="Joan Montes reel" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+      </div>
+      <ul class="reels" id="reels"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="media/reel.lock.js?v=3"></script>
+
+<script src="main.js?v=7"></script>
+</body>
+</html>
