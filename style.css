@@ -459,3 +459,6 @@ body::before {
 
 /* Keep the grain layers on their own compositor layers so moving them never repaints the page */
 body::before, body::after { will-change: transform; }
+/* Grain only on the home and About pages */
+body:not([data-page="index"]):not([data-page="about"])::before,
+body:not([data-page="index"]):not([data-page="about"])::after { display: none; }
