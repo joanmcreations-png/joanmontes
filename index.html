@@ -9,10 +9,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="media/favicon-192.png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" as="image" href="media/hero.webp" imagesrcset="media/hero-960.webp 960w, media/hero.webp 1674w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/signature.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home" data-page="index">
@@ -20,11 +22,11 @@
 <main>
   <section class="hero">
     <div class="hero__media">
-      <img src="https://static.wixstatic.com/media/4960fc_4e74b78c5aef4a3cb1eb6b6a6688176c~mv2.jpg" alt="" fetchpriority="high">
+      <img src="media/hero.webp" srcset="media/hero-960.webp 960w, media/hero.webp 1674w" sizes="100vw" width="1674" height="937" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="hero__content hero__content--center wrap">
       <p class="label hero__label">Lighting &amp; Compositing Artist</p>
-      <span class="hero__signwrap"><img class="hero__sign" src="media/signature.png" alt="" width="599" height="414"><span class="hero__sheen" aria-hidden="true"></span></span>
+      <span class="hero__signwrap"><img class="hero__sign" src="media/signature.webp" alt="" width="599" height="414"><span class="hero__sheen" aria-hidden="true"></span></span>
       <h1 class="hero__name">Joan Montes</h1>
       <p class="hero__place">Vancouver, BC</p>
       <div class="hero__cta">
@@ -44,6 +46,6 @@
   </section>
 </main>
 
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

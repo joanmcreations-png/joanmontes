@@ -59,7 +59,7 @@ function src(file, w, ar) {
   const [id, ext] = file.split('.');
   const base = `https://static.wixstatic.com/media/4960fc_${id}~mv2.${ext}/v1/`;
   return ar
-    ? `${base}fill/w_${w},h_${Math.round(w / ar)},al_c,q_85,enc_auto/${file}`
+    ? `${base}fill/w_${w},h_${Math.round(w / ar)},al_c,q_80,enc_auto/${file}`
     : `${base}fit/w_${w},h_${w},q_90,enc_auto/${file}`;
 }
 
@@ -74,7 +74,7 @@ const here = document.body.dataset.page;
 document.body.insertAdjacentHTML('afterbegin', `
 <header class="nav" id="nav">
   <a class="nav__logo" href="index.html" aria-label="Joan Montes — home">
-    <img src="media/signature.png" alt="Joan Montes">
+    <img src="media/signature.webp" alt="Joan Montes">
   </a>
   <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
   <nav class="nav__links" id="nav-links" aria-label="Main">
@@ -231,7 +231,7 @@ const shotItems = SHOTS.map(([f, t]) => [f, 2.35, t]);
 if ($('#shots')) SHOTS.forEach(([file, title], i) => {
   const b = document.createElement('button');
   b.className = 'shot reveal';
-  b.innerHTML = `<div class="shot__frame"><img loading="lazy" alt="${title} — lighting shot" src="${src(file, 1400, 2.35)}"></div>
+  b.innerHTML = `<div class="shot__frame"><img loading="lazy" decoding="async" alt="${title} — lighting shot" src="${src(file, 1400, 2.35)}"></div>
     <div class="shot__cap"><span class="label">${pad(i + 1)}</span><span>${title}</span></div>`;
   b.onclick = () => open(shotItems, i, b);
   $('#shots').append(b); observe(b);
@@ -248,7 +248,7 @@ function renderGallery(key) {
     b.style.setProperty('--ar', ar);
     b.setAttribute('aria-label', `Open image ${i + 1}`);
     const img = new Image();
-    img.loading = 'lazy'; img.alt = '';
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
     img.onload = () => img.classList.add('is-in');
     img.src = src(file, ar < 1 ? 600 : 900, ar);
     b.append(img);
