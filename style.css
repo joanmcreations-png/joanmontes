@@ -462,3 +462,14 @@ body::before, body::after { will-change: transform; }
 /* Grain only on the home and About pages */
 body:not([data-page="index"]):not([data-page="about"])::before,
 body:not([data-page="index"]):not([data-page="about"])::after { display: none; }
+
+/* Photography: editorial grid with featured photos (12 columns of square units; small 3x4, wide 6x4, large 6x8) */
+.gallery-box { container-type: inline-size; }
+.gallery--grid { display: grid; --g: 8px; gap: var(--g); grid-template-columns: repeat(12, 1fr); grid-auto-rows: calc((100cqw - 11 * var(--g)) / 12); grid-auto-flow: dense; }
+.gallery--grid::after { display: none; }
+.gallery--grid button { flex: none; aspect-ratio: auto; grid-column: span 3; grid-row: span 4; }
+.gallery--grid button.is-w { grid-column: span 6; }
+.gallery--grid button.is-l { grid-column: span 6; grid-row: span 8; }
+@media (max-width: 640px) {
+  .gallery--grid { --g: 5px; grid-template-columns: repeat(6, 1fr); grid-auto-rows: calc((100cqw - 5 * var(--g)) / 6); }
+}

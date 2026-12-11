@@ -22,14 +22,15 @@ const SHOTS = [
 ];
 
 // [file, aspect ratio (width / height)]
+/* Photography grid: 'l' = large (featured), 'w' = wide, '' = small. Order matters: the grid fills in this order. */
 const PHOTOS = [
-  ['d1aa9a6fea1f4dbbbe51b47b28da488d.jpg', 0.80], ['b7ecdf29d5824b3aaf0bf6866436d58e.jpg', 0.80],
-  ['b913a47bb858497cb554b46295c7eea6.jpg', 0.80], ['047b46d4a1214a3db338f4b17064ddd8.jpg', 1.50],
-  ['2056d00efabb45ef8a824e6059433ea2.jpg', 0.67], ['14128869414a4d7bbe34c8596b6fbe3d.jpg', 0.80],
-  ['6ce47395333541b4a361ec4e0bad777d.png', 0.80], ['7578cbe4cb3e43c58f197511b22c725e.jpg', 0.80],
-  ['30817c43f86043f2baa539eb90861eb6.jpg', 0.80], ['9b75dd1bdd194df58eb63bec7e6372b8.jpg', 0.66],
-  ['90b7b57a6882441c8aa6bf900cedaa7c.jpg', 1.50], ['21207e7a5bf5474f876b0ac414e69476.jpg', 0.80],
-  ['c8841ffe6a7e485ca68d2dd0194f6483.jpg', 0.80], ['847c2e5060b942249dfee6891c69d422.jpg', 0.67],
+  ['d1aa9a6fea1f4dbbbe51b47b28da488d.jpg', 0.80, 'l'], ['047b46d4a1214a3db338f4b17064ddd8.jpg', 1.50, 'w'],
+  ['b7ecdf29d5824b3aaf0bf6866436d58e.jpg', 0.80, ''],  ['2056d00efabb45ef8a824e6059433ea2.jpg', 0.67, ''],
+  ['14128869414a4d7bbe34c8596b6fbe3d.jpg', 0.80, ''],  ['30817c43f86043f2baa539eb90861eb6.jpg', 0.80, ''],
+  ['6ce47395333541b4a361ec4e0bad777d.png', 0.80, 'l'], ['90b7b57a6882441c8aa6bf900cedaa7c.jpg', 1.50, 'w'],
+  ['7578cbe4cb3e43c58f197511b22c725e.jpg', 0.80, 'l'], ['b913a47bb858497cb554b46295c7eea6.jpg', 0.80, 'l'],
+  ['9b75dd1bdd194df58eb63bec7e6372b8.jpg', 0.66, ''],  ['21207e7a5bf5474f876b0ac414e69476.jpg', 0.80, ''],
+  ['c8841ffe6a7e485ca68d2dd0194f6483.jpg', 0.80, ''],  ['847c2e5060b942249dfee6891c69d422.jpg', 0.67, ''],
 ];
 
 const FILM = [
@@ -243,14 +244,18 @@ const gallery = $('#gallery');
 
 function renderGallery(key) {
   const items = SETS[key];
-  gallery.replaceChildren(...items.map(([file, ar], i) => {
+  const grid = key === 'photo';
+  gallery.classList.toggle('gallery--grid', grid);
+  gallery.replaceChildren(...items.map(([file, ar, size], i) => {
     const b = document.createElement('button');
     b.style.setProperty('--ar', ar);
     b.setAttribute('aria-label', `Open image ${i + 1}`);
+    if (grid && size) b.classList.add('is-' + size);
     const img = new Image();
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
     img.onload = () => img.classList.add('is-in');
-    img.src = src(file, ar < 1 ? 600 : 900, ar);
+    img.src = !grid ? src(file, ar < 1 ? 600 : 900, ar)
+      : size === 'w' ? src(file, 1200, 1.5) : src(file, size === 'l' ? 1200 : 600, 0.75);
     b.append(img);
     b.onclick = () => open(items, i, b);
     return b;
